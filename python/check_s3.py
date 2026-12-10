@@ -48,8 +48,38 @@ else:
 
 print("Control S3-002:", s3_002_result)
 
-#Check current date and time
+#Retrieve the bucket's default encryption configuration
+encryption_config = None
+encryption_error = None
 
+try:
+    encryption = s3.get_bucket_encryption(Bucket=bucket_name)
+
+    encryption_config = encryption["ServerSideEncryptionConfiguration"]
+
+    # Extract the configured encryption algoritms
+    algorithms = [
+        rule["ApplyServerSideEncryptionByDefault"]["SSEAlgorithm"]
+        for rule in encryption_config["Rules"]
+    ]
+
+    # Evaluate the encryption configuration
+    allowed_algorithms = ["AES256", "aws:kms", "aws:kms:dsse"]
+
+    if algorithms and all(
+        algorithm in allowed_algorithms for algorithm in algorithms
+    ):
+        s3_003_result = "PASS"
+    else:
+        s3_003_result = "FAIL"
+
+except s3.exceptions.ClientError as error:
+    s3_003_result = "ERROR"
+    encryption_error = str(error)
+
+print("Control S3-003:", s3_003_result)
+
+# Check current date and time
 timestamp = datetime.now(UTC).isoformat()
 print(timestamp)
 
@@ -59,9 +89,12 @@ evidence = {
     "timestamp": timestamp,
     "versioning_status": status,
     "public_access_block": config,
+    "default_encryption": encryption_config,
+    "encryption_error": encryption_error,
     "control_results": {
         "S3-001": s3_001_result,
-        "S3-002": s3_002_result
+        "S3-002": s3_002_result,
+        "S3-003": s3_003_result
     }
 }
 
