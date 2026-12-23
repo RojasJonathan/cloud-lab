@@ -7,3 +7,6 @@ __pycache__/
 
 # Local AWS credentials
 .aws/
+
+# AWS resource identifiers
+python/config_evidence.json
