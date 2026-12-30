@@ -33,6 +33,10 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
 
+      - name: Clear previous assessment evidence
+        working-directory: python
+        run: rm -f evidence.json control-summary.json
+
       - name: Run S3 security checks
         working-directory: python
         run: python check_s3.py
@@ -42,12 +46,11 @@ jobs:
         run: python build_control_summary.py
 
       - name: Upload evidence
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: s3-security-evidence
           path: |
-            python/evidence.json
             python/control-summary.json
           if-no-files-found: error
 

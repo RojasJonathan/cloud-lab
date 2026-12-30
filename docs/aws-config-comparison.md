@@ -23,7 +23,7 @@ PASS criteria:
 
 Approved algorithms:
 - AES256
-- aws:kma
+- aws:kms
 - aws:kms:dsse
 
 FAIL: The configuration does not meet the criteria.

@@ -11,9 +11,8 @@ s3 = session.client("s3")
 # Request a list of S3 buckets
 response = s3.list_buckets()
 
-# Display each bucket name
-for bucket in response["Buckets"]:
-    print(bucket["Name"])
+# Display the number of buckets returned by AWS
+print("Buckets discovered:", len(response["Buckets"]))
 
 # Select the S3 bucket we want to audit
 bucket_name = "grc-cloud-lab-1afbb4f001dd19f5c3dabdacba"
@@ -98,7 +97,6 @@ evidence = {
     }
 }
 
-print(evidence)
 
 # Store evidence dictionary in json
 with open("evidence.json", "w") as file:

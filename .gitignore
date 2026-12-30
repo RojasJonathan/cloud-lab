@@ -10,3 +10,17 @@ __pycache__/
 
 # AWS resource identifiers
 python/config_evidence.json
+python/evidence.json
+
+# Terraform local files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Generated assessment summary
+python/control-summary.json

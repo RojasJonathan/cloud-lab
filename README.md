@@ -90,7 +90,7 @@ cloud-lab/
 ├── python/
 │   ├── check_s3.py                 # Custom S3 control assessments
 │   ├── check_config.py             # AWS Config evaluation collector
-│   ├── evidence.json              # Existing custom assessment evidence
+│   ├── evidence.json              # Generated locally; ignored by Git
 │   └── config_evidence.json       # Generated locally; ignored by Git
 ├── .gitignore
 └── README.md
@@ -141,47 +141,14 @@ The Config collector uses the named local AWS profile. CI-compatible credential 
 | AWS Config evidence collection | [check_config.py](python/check_config.py) |
 | Development history | [Commit history](https://github.com/RojasJonathan/cloud-lab/commits/main/) |
 
-## Roadmap
-
-### Completed
-
-- [x] Provision S3 infrastructure using Terraform and HCP Terraform
-- [x] Test Sentinel policy-as-code in advisory mode
-- [x] Implement custom S3 versioning, public access and default encryption checks
-- [x] Generate JSON evidence and publish existing GitHub Actions reporting artifacts
-- [x] Configure AWS Config recorder, service-linked role and evidence delivery channel
-- [x] Perform a manual S3 encryption compliance comparison
-- [x] Retrieve AWS Config evaluations programmatically using Python / Boto3
-
-### Next
-
-- [ ] Automate comparison of custom and AWS Config assessment evidence by resource and control
-- [ ] Distinguish matching, mismatched, missing and stale assessments
-- [ ] Expand AWS Config rule coverage and map equivalent controls
-- [ ] Add dynamic resource discovery and full API pagination
-- [ ] Demonstrate positive and negative compliance test cases
-- [ ] Add a KMS encryption requirement
-
-### Later
-
-- [ ] Manage AWS Config through Terraform
-- [ ] Extend Sentinel policies and enforcement testing
-- [ ] Expand CI checks, including infrastructure security scanning and automated reporting
-- [ ] Assess additional AWS services, including IAM, EC2 and VPC
-- [ ] Map relevant controls to recognized security frameworks
-- [ ] Publish a sanitized portfolio dashboard through GitHub Pages
-- [ ] Explore Grafana for historical compliance monitoring and Power BI for risk reporting
-
 ## Public repository and evidence handling
 
 This is a personal learning environment, not a production compliance service. The project uses lab resources and synthetic or purpose-built test cases.
 
-Never commit AWS credentials, access keys, tokens or production data. Local AWS credentials and the new Config evidence file are excluded by the current Git ignore rules. Some existing lab identifiers and custom evidence are already tracked; sanitizing evidence and removing unnecessary identifiers from public reporting remain planned improvements. Any future public dashboard should consume sanitized data only.
+Never commit AWS credentials, access keys, tokens or production data. Local AWS credentials and evidence files are excluded by the current Git ignore rules. Some existing lab identifiers and custom evidence are already tracked; sanitizing evidence and removing unnecessary identifiers from public reporting remain planned improvements. Any future public dashboard should consume sanitized data only.
 
 ## About
 
 Built by [Jonathan Rojas](https://github.com/RojasJonathan), an IT Audit Manager developing hands-on skills in cloud security, GRC and compliance automation.
 
 The project documents both technical configuration and audit reasoning: the risk addressed, assessment criteria, evidence collected, and limitations of the resulting conclusions.
-
-Documentation layout inspired by [Clouds Against Humanity](https://github.com/ChiefGyk3D/Clouds-Against-Humanity).
